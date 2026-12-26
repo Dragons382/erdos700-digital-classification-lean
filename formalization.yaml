@@ -1,0 +1,99 @@
+version: "v0.4"
+
+project:
+  name: "Erdos Problem 700(a): Exact Digital Classification"
+  description: >-
+    Unconditional Lean formalization of a binomial-free
+    exact extremal formula and arithmetic classification
+    using Kummer carries and minimal forbidden divisors.
+    Both largest-prime and largest-prime-power
+    interpretations are covered.
+  authors:
+    - "Humza Anwar"
+  responsible_maintainers:
+    - "Humza Anwar"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT", "math.LO"]
+  msc2020: ["11A25", "11B65", "03B35"]
+
+sources:
+  - title: "Erdos Problem 700"
+    type: web discussion
+    relationship: adapts
+    location: "https://www.erdosproblems.com/700"
+
+  - title: "Some number theoretic problems on binomial coefficients"
+    authors: ["Paul Erdos", "George Szekeres"]
+    type: paper
+    relationship: background
+    location: "https://www.renyi.hu/~p_erdos/1978-46.pdf"
+    note: "Original 1978 formulation."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/700.lean"
+    relationship: adapts
+    note: >-
+      Standalone namespace reproducing both mathematical
+      classification targets with explicit answer sets.
+
+status:
+  scope: >-
+    Exact algorithmic arithmetic classification for both
+    interpretations of part (a), and a universal exact
+    formula for the extremal function for n >= 4.
+    Parts (b) and (c), simpler structural classifications,
+    and mathematical research novelty are not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT"]
+      framework: "ChatGPT and local Lean verification"
+      tool_setup: "Human-directed AI-assisted proof development."
+  spend_usd: "Not separately tracked"
+
+fidelity:
+  divergences: >-
+    Standalone namespace and explicit arithmetic answer
+    sets. The result is an algorithmic characterization.
+    A simpler structural description may remain desirable.
+
+review:
+  status: self-assessed
+  reviewers: ["Humza Anwar"]
+  notes: >-
+    Original V002 locally reported ten clean axiom audits.
+    Independent mechanical and mathematical review pending.
+
+alignment:
+  namespace: "Erdos700Exact"
+  statements:
+    - source: "Universal exact extremal formula"
+      lean: "Erdos700Exact.exact_formula"
+      module: "Solution"
+      status: proved
+
+    - source: "Exact arithmetic criterion"
+      lean: "Erdos700Exact.classification_exact"
+      module: "Solution"
+      status: proved
+
+    - source: "Erdos Problem 700(a)"
+      lean: "Erdos700Exact.erdos_700_parts_i"
+      module: "Solution"
+      status: proved
+
+    - source: "Original prime-power formulation"
+      lean: "Erdos700Exact.erdos_700_prime_power_divisor"
+      module: "Solution"
+      status: proved
+
+acknowledgements: >-
+  Paul Erdos, George Szekeres, Mathlib contributors,
+  Formal Conjectures authors, and AI-assisted
+  mathematical development.

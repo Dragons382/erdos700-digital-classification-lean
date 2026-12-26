@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos700Exact.exact_formula",
+    "Erdos700Exact.classification_exact",
+    "Erdos700Exact.erdos_700_parts_i",
+    "Erdos700Exact.erdos_700_prime_power_divisor"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
